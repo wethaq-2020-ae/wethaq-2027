@@ -2,16 +2,22 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>وثاق — النظام المحاسبي وتجديد المركبات 2027</title>
+  <link rel="icon" type="image/jpeg" href="./logo.jpg" />
+  <link rel="apple-touch-icon" href="./logo.jpg" />
   <style>
     :root {
-      --bg: #141414;
+      --bg: #121212;
       --surface: #1e1e1e;
+      --surface-hover: #2a2a2a;
       --gold: #c89d4c;
+      --gold-hover: #e0b45e;
       --text: #f5f5f5;
       --muted: #a3a3a3;
       --border: #2f2f2f;
+      --danger: #e74c3c;
+      --success: #2ecc71;
     }
 
     * { box-sizing: border-box; }
@@ -20,135 +26,335 @@
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
       background: var(--bg);
       color: var(--text);
-    }
-
-    .hidden { display: none !important; }
-
-    .login-card {
-      max-width: 400px;
-      margin: 8vh auto;
-      padding: 2rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      display: grid;
-      gap: 1rem;
-    }
-
-    .app-shell {
-      display: grid;
-      grid-template-columns: 250px 1fr;
       min-height: 100vh;
     }
 
-    .sidebar {
-      background: var(--surface);
-      border-left: 1px solid var(--border);
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
+    /* علامة مائية للشعار على كامل الشاشة */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: url("./logo.jpg") center / contain no-repeat;
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 0;
     }
 
-    .topbar {
-      background: var(--surface);
+    /* شاشة تسجيل الدخول */
+    #login-screen {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+    .login-card {
+      background: rgba(30, 30, 30, 0.94);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+    .login-logo {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      border-radius: 12px;
+      margin: 0 auto 0.75rem;
+      display: block;
+    }
+    .brand-logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 1px;
+      margin-bottom: 0.25rem;
+    }
+    .brand-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+    .input-group {
+      margin-bottom: 1rem;
+      text-align: right;
+    }
+    .input-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: var(--gold);
+    }
+    .btn {
+      background: var(--gold);
+      color: #000;
+      border: none;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      width: 100%;
+    }
+    .btn:hover { background: var(--gold-hover); }
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      width: auto;
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+    }
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+      width: auto;
+      padding: 0.4rem 0.75rem;
+      font-size: 0.8rem;
+    }
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.85rem;
+      margin-top: 0.75rem;
+      min-height: 1.2rem;
+    }
+
+    /* لوحة التحكم */
+    #app-screen {
+      display: none;
+      position: relative;
+      z-index: 1;
+    }
+    header {
+      background: rgba(30, 30, 30, 0.95);
       border-bottom: 1px solid var(--border);
-      padding: 0.9rem 1.5rem;
+      padding: 0.85rem 1.25rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 0.75rem;
+    }
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .header-logo {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+    .header-title {
+      font-weight: 800;
+      color: var(--gold);
+      font-size: 1.2rem;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
       flex-wrap: wrap;
     }
-
-    #view-container { padding: 1.5rem; display: grid; gap: 1rem; }
-
-    input, select, button {
-      padding: 0.65rem 0.85rem;
-      border-radius: 8px;
+    .user-badge {
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
       border: 1px solid var(--border);
-      background: #121212;
-      color: var(--text);
     }
 
-    button {
-      background: var(--gold);
-      color: #141414;
-      font-weight: 700;
-      cursor: pointer;
+    main {
+      max-width: 1100px;
+      margin: 1.25rem auto;
+      padding: 0 1rem;
     }
-
-    .btn-secondary {
-      background: transparent;
-      color: var(--text);
-      border-color: var(--gold);
-      text-align: right;
-    }
-
-    .brand-title {
-      color: var(--gold);
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      margin: 0;
-    }
-
-    .panel {
-      background: var(--surface);
+    .card {
+      background: rgba(30, 30, 30, 0.94);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .card h3 {
+      margin: 0 0 1rem 0;
+      color: var(--gold);
+      font-size: 1.05rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+    .grid-form {
       display: grid;
-      gap: 0.85rem;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+      align-items: end;
     }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .stat-box {
+      background: rgba(30, 30, 30, 0.94);
+      border: 1px solid var(--border);
+      border-right: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 1rem;
+    }
+    .stat-label { font-size: 0.85rem; color: var(--muted); }
+    .stat-val { font-size: 1.4rem; font-weight: 800; color: var(--text); margin-top: 0.25rem; }
 
-    @media (max-width: 860px) {
-      .app-shell { grid-template-columns: 1fr; }
-      .sidebar { border-left: none; border-bottom: 1px solid var(--border); }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
     }
+    th, td {
+      padding: 0.7rem;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th { color: var(--gold); background: rgba(200, 157, 76, 0.08); }
+    tr:hover td { background: var(--surface-hover); }
   </style>
 </head>
 <body>
-  <!-- شاشة تسجيل الدخول -->
-  <section id="login-screen" class="login-card">
-    <p class="brand-title">WETHAQ INSURANCE</p>
-    <h1 style="margin:0;font-size:1.35rem;">بوابة نظام وثاق 2027</h1>
-    <form id="login-form" style="display:grid;gap:0.75rem;">
-      <input id="login-user" type="text" placeholder="اسم المستخدم (مثال: admin أو osama)" required />
-      <input id="login-pass" type="password" placeholder="كلمة المرور" required />
-      <button type="submit">دخول</button>
-    </form>
-  </section>
 
-  <!-- التطبيق الرئيسي -->
-  <div id="app-shell" class="app-shell hidden">
-    <aside class="sidebar">
-      <p class="brand-title">وثاق — 2027</p>
-      <nav id="nav-menu" style="display:grid;gap:0.5rem;"></nav>
-      <button id="btn-logout" class="btn-secondary" style="margin-top:auto;text-align:center;">تسجيل الخروج</button>
-    </aside>
+  <!-- شاشة الدخول -->
+  <div id="login-screen">
+    <div class="login-card">
+      <img src="./logo.jpg" alt="شعار وثاق" class="login-logo" />
+      <div class="brand-logo">WETHAQ INSURANCE</div>
+      <div class="brand-sub">بوابة نظام وثاق 2027</div>
 
-    <main class="main-content">
-      <header class="topbar">
-        <span id="current-user-badge"></span>
-        <div style="display:flex;gap:0.5rem;">
-          <button id="btn-reset-2027" class="admin-only btn-secondary">تصفير 2027</button>
-          <button id="btn-export-json" class="admin-only">تصدير JSON</button>
+      <form id="login-form">
+        <div class="input-group">
+          <label for="username">اسم المستخدم</label>
+          <input type="text" id="username" placeholder="مثال: admin أو shahinda" required autocomplete="username" />
         </div>
-      </header>
+        <div class="input-group">
+          <label for="password">كلمة المرور</label>
+          <input type="password" id="password" placeholder="••••" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn">دخول</button>
+        <div id="login-error" class="error-msg"></div>
+      </form>
+    </div>
+  </div>
 
-      <section id="view-container"></section>
+  <!-- لوحة النظام -->
+  <div id="app-screen">
+    <header>
+      <div class="header-brand">
+        <img src="./logo.jpg" alt="شعار وثاق" class="header-logo" />
+        <div class="header-title">وثاق — النظام المحاسبي 2027</div>
+      </div>
+      <div class="header-actions">
+        <span id="user-info" class="user-badge"></span>
+        <button id="export-btn" class="btn btn-outline">تصدير JSON</button>
+        <button id="logout-btn" class="btn btn-danger">تسجيل الخروج</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- ملخص الأرقام -->
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">إجمالي العمليات</div>
+          <div class="stat-val" id="stat-count">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">إجمالي الأقساط (AED)</div>
+          <div class="stat-val" id="stat-total">0.00</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">إجمالي العمولات (AED)</div>
+          <div class="stat-val" id="stat-comm">0.00</div>
+        </div>
+      </div>
+
+      <!-- نموذج إضافة سجل -->
+      <div class="card">
+        <h3>إضافة وثيقة / عملية جديدة</h3>
+        <form id="record-form" class="grid-form">
+          <div>
+            <label>اسم العميل</label>
+            <input type="text" id="rec-client" required placeholder="الاسم الكامل" />
+          </div>
+          <div>
+            <label>رقم اللوحة / الوثيقة</label>
+            <input type="text" id="rec-plate" required placeholder="رقم المركبة أو البوليصة" />
+          </div>
+          <div>
+            <label>تاريخ التجديد</label>
+            <input type="date" id="rec-date" required />
+          </div>
+          <div>
+            <label>المبلغ (AED)</label>
+            <input type="number" step="0.01" id="rec-amount" required placeholder="0.00" />
+          </div>
+          <div>
+            <label>العمولة (AED)</label>
+            <input type="number" step="0.01" id="rec-comm" value="0" placeholder="0.00" />
+          </div>
+          <div>
+            <button type="submit" class="btn">حفظ السجل</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- جدول السجلات -->
+      <div class="card">
+        <h3>السجلات المحفوظة</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>التاريخ</th>
+                <th>العميل</th>
+                <th>اللوحة / الوثيقة</th>
+                <th>المبلغ</th>
+                <th>العمولة</th>
+                <th>بواسطة</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="records-body"></tbody>
+          </table>
+        </div>
+      </div>
     </main>
   </div>
 
-  <-- نافذة معاينة المرفقات (صور / PDF) --!>
-  <dialog id="attachment-modal" style="background:#1e1e1e;color:#f5f5f5;border:1px solid #2f2f2f;border-radius:12px;padding:1.25rem;max-width:720px;width:92%;">
-    <div id="attachment-preview"></div>
-    <button id="close-modal" style="margin-top:1rem;">إغلاق</button>
-  </dialog>
-
-  <script type="module">
+  <script>
     const DB_NAME = "wethaq_2027_db";
-    const STORE_ATTACHMENTS = "attachments";
+    const DB_VERSION = 1;
+    const STORE_NAME = "records";
 
     const USERS = [
       { username: "admin", pass: "1234", role: "admin", name: "الإدارة" },
@@ -157,61 +363,153 @@
       { username: "nora", pass: "1234", role: "sales", code: "N", name: "نورا" },
       { username: "marwa", pass: "1234", role: "sales", code: "M", name: "مروة" },
       { username: "esraa", pass: "1234", role: "sales", code: "S", name: "إسراء" },
-      { username: "osama", pass: "1234", role: "supplier", supplierId: "osama", name: "مورد أسامة" }
+      { username: "osama", pass: "1234", role: "supplier", supplierId: "osama", name: "أسامة" }
     ];
 
     let currentUser = null;
+    let db = null;
 
-    function openAttachmentsDB() {
+    function initDB() {
       return new Promise((resolve, reject) => {
-        const req = indexedDB.open(DB_NAME, 1);
-        req.onupgradeneeded = () => {
-          if (!req.result.objectStoreNames.contains(STORE_ATTACHMENTS)) {
-            req.result.createObjectStore(STORE_ATTACHMENTS, { keyPath: "id" });
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const database = e.target.result;
+          if (!database.objectStoreNames.contains(STORE_NAME)) {
+            database.createObjectStore(STORE_NAME, { keyPath: "id", autoIncrement: true });
           }
         };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
+        req.onsuccess = (e) => {
+          db = e.target.result;
+          resolve(db);
+        };
+        req.onerror = (e) => reject(e.target.error);
       });
     }
 
-    async function prepareAttachment(file) {
-      if (!file) return null;
-      if (file.type === "application/pdf") {
-        return { name: file.name, type: file.type, blob: file };
+    function getAllRecords() {
+      return new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.getAll();
+        req.onsuccess = () => resolve(req.result || []);
+      });
+    }
+
+    function addRecord(record) {
+      return new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.add(record);
+        req.onsuccess = () => resolve();
+      });
+    }
+
+    function deleteRecord(id) {
+      return new Promise((resolve) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.delete(id);
+        req.onsuccess = () => resolve();
+      });
+    }
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const userVal = document.getElementById("username").value.trim().toLowerCase();
+      const passVal = document.getElementById("password").value.trim();
+      const errEl = document.getElementById("login-error");
+
+      const found = USERS.find(u => u.username.toLowerCase() === userVal && u.pass === passVal);
+      if (!found) {
+        errEl.textContent = "اسم المستخدم أو كلمة المرور غير صحيحة";
+        return;
       }
-      const bitmap = await createImageBitmap(file);
-      const maxW = 1280;
-      const scale = Math.min(1, maxW / bitmap.width);
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.round(bitmap.width * scale);
-      canvas.height = Math.round(bitmap.height * scale);
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-      const blob = await new Promise((res) => canvas.toBlob(res, "image/jpeg", 0.75));
-      return { name: file.name.replace(/\.\w+$/, ".jpg"), type: "image/jpeg", blob };
+
+      currentUser = found;
+      errEl.textContent = "";
+      document.getElementById("login-screen").style.display = "none";
+      document.getElementById("app-screen").style.display = "block";
+      document.getElementById("user-info").textContent = ${found.name} (${found.username});
+      document.getElementById("rec-date").valueAsDate = new Date();
+
+      await initDB();
+      await renderRecords();
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", () => {
+      currentUser = null;
+      document.getElementById("app-screen").style.display = "none";
+      document.getElementById("login-screen").style.display = "flex";
+      document.getElementById("password").value = "";
+    });
+
+    document.getElementById("record-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const rec = {
+        client: document.getElementById("rec-client").value.trim(),
+        plate: document.getElementById("rec-plate").value.trim(),
+        date: document.getElementById("rec-date").value,
+        amount: parseFloat(document.getElementById("rec-amount").value) || 0,
+        comm: parseFloat(document.getElementById("rec-comm").value) || 0,
+        owner: currentUser.username,
+        ownerName: currentUser.name
+      };
+      await addRecord(rec);
+      e.target.reset();
+      document.getElementById("rec-date").valueAsDate = new Date();
+      await renderRecords();
+    });
+
+    async function renderRecords() {
+      const all = await getAllRecords();
+      const visible = currentUser.role === "admin"
+        ? all
+        : all.filter(r => r.owner === currentUser.username);
+
+      const tbody = document.getElementById("records-body");
+      tbody.innerHTML = "";
+
+      let totalAmount = 0;
+      let totalComm = 0;
+
+      visible.forEach(r => {
+        totalAmount += r.amount;
+        totalComm += r.comm;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${r.date}</td>
+          <td>${r.client}</td>
+          <td>${r.plate}</td>
+          <td>${r.amount.toFixed(2)}</td>
+          <td>${r.comm.toFixed(2)}</td>
+          <td>${r.ownerName}</td>
+          <td><button class="btn btn-danger" onclick="removeRec(${r.id})">حذف</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("stat-count").textContent = visible.length;
+      document.getElementById("stat-total").textContent = totalAmount.toFixed(2);
+      document.getElementById("stat-comm").textContent = totalComm.toFixed(2);
     }
 
-    async function saveAttachment(id, file) {
-      const prepared = await prepareAttachment(file);
-      if (!prepared) return null;
-      const db = await openAttachmentsDB();
-      const tx = db.transaction(STORE_ATTACHMENTS, "readwrite");
-      tx.objectStore(STORE_ATTACHMENTS).put({ id, ...prepared, createdAt: Date.now() });
-      return id;
-    }
+    window.removeRec = async (id) => {
+      if (confirm("هل أنت متأكد من حذف هذا السجل؟")) {
+        await deleteRecord(id);
+        await renderRecords();
+      }
+    };
 
-    function renderNav(role) {
-      const nav = document.getElementById("nav-menu");
-      const items =
-        role === "admin"
-          ? ["لوحة التحكم 2027", "اليومية", "السيلز والعمولات", "الموردون", "المستخدمون"]
-          : role === "sales"
-          ? ["وثائقي واستعلاماتي", "عمولتي"]
-          : ["كشف حسابي", "إرسال حركة بمرفق"];
-
-      nav.innerHTML = items.map((label) => <button class="btn-secondary">${label}</button>).join("");
-    }
-
-    function renderDefaultView(user) {
-      const containe…
+    document.getElementById("export-btn").addEventListener("click", async () => {
+      const all = await getAllRecords();
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(all, null, 2));
+      const a = document.createElement("a");
+      a.setAttribute("href", dataStr);
+      a.setAttribute("download", wethaq_2027_backup_${new Date().toISOString().slice(0,10)}.json);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    });
+  </script>
+</body>
+</html>
